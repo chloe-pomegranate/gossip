@@ -1,9 +1,13 @@
 [package]
-name = "gossip"
+name = "gossip-cli"
 version = "0.1.0"
 edition = "2024"
 description = "a cute terminal CLI for chatting with LLMs"
 license = "MIT"
+
+[[bin]]
+name = "gossip"
+path = "src/main.rs"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }

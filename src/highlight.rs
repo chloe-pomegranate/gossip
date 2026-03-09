@@ -66,7 +66,7 @@ impl StreamHighlighter {
             let line = self.code_buffer[..newline_pos].to_string();
             self.code_buffer = self.code_buffer[newline_pos + 1..].to_string();
 
-            if let Some(lang) = line.strip_prefix("```") {
+            if let Some(lang) = line.trim_start().strip_prefix("```") {
                 let lang = lang.trim();
                 self.lang = if lang.is_empty() {
                     "txt".to_string()
@@ -96,13 +96,17 @@ impl StreamHighlighter {
             let line = self.code_buffer[..newline_pos].to_string();
             self.code_buffer = self.code_buffer[newline_pos + 1..].to_string();
 
-            if line.starts_with("```") {
+            if line.trim_start().starts_with("```") {
                 let header = format!(" {} ", self.lang);
                 output.push_str(&format!(
                     "{}\n",
                     header.truecolor(140, 140, 140).on_truecolor(40, 44, 52)
                 ));
                 output.push_str(&self.render_highlighted(&code_lines));
+                output.push_str(&format!(
+                    "{}\n",
+                    " ".repeat(40).on_truecolor(40, 44, 52)
+                ));
                 self.state = State::Normal;
 
                 let normal_output = self.process_normal();
